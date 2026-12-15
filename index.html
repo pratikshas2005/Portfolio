@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Pratiksha Madhukar Shirsath, Python and full-stack software developer.">
+  <title>Pratiksha Shirsath | Software Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0b1020",
+            cream: "#f7f8fc",
+            violet: "#6c5ce7",
+            cyan: "#38bdf8"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ["Manrope", "Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root { --violet: #6c5ce7; --ink: #0b1020; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+    .grid-bg {
+      background-image: linear-gradient(rgba(108,92,231,.055) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(108,92,231,.055) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(16px); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .skill-card:hover i { transform: scale(1.08) rotate(-3deg); }
+    .skill-card i { transition: transform .25s ease; }
+    .nav-link.active { color: #6c5ce7; }
+    .nav-link.active::after { width: 100%; }
+    .nav-link::after { content: ""; display:block; width:0; height:2px; background:#6c5ce7; margin-top:3px; transition:width .2s ease; }
+    .project-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 22px 45px rgba(11,16,32,.10); }
+    .typing-caret { border-right: 3px solid #6c5ce7; animation: caret .75s step-end infinite; }
+    @keyframes caret { 50% { border-color: transparent; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity:1; transform:none; transition:none; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8" aria-label="Main navigation">
+      <a href="#home" class="font-display text-lg font-extrabold tracking-tight" aria-label="Go to home">
+        PS<span class="text-violet">.</span>
+      </a>
+      <button id="menuButton" class="rounded-lg p-2 text-slate-700 md:hidden" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+      <div id="navMenu" class="absolute left-0 top-16 hidden w-full border-b border-slate-200 bg-white px-5 py-5 md:static md:flex md:w-auto md:border-0 md:bg-transparent md:p-0">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:gap-8">
+          <a class="nav-link text-sm font-semibold text-slate-600 hover:text-violet" href="#about">About</a>
+          <a class="nav-link text-sm font-semibold text-slate-600 hover:text-violet" href="#skills">Skills</a>
+          <a class="nav-link text-sm font-semibold text-slate-600 hover:text-violet" href="#experience">Experience</a>
+          <a class="nav-link text-sm font-semibold text-slate-600 hover:text-violet" href="#projects">Projects</a>
+          <a class="nav-link text-sm font-semibold text-slate-600 hover:text-violet" href="#education">Education</a>
+          <a class="rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-900/10 hover:bg-violet" href="#contact">Hire Me</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="grid-bg relative min-h-[720px] overflow-hidden pt-16">
+      <div class="absolute right-[-120px] top-24 h-72 w-72 rounded-full bg-violet/10 blur-3xl"></div>
+      <div class="absolute bottom-10 left-[-100px] h-64 w-64 rounded-full bg-cyan/10 blur-3xl"></div>
+      <div class="mx-auto grid min-h-[655px] max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-[1.15fr_.85fr] lg:px-8">
+        <div class="relative z-10 reveal">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-violet/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[.16em] text-violet shadow-sm">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+            Available for opportunities
+          </div>
+          <p class="mb-3 text-lg font-semibold text-slate-500">Hello, I'm</p>
+          <h1 class="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            Pratiksha<br>
+            <span class="text-violet">Shirsath.</span>
+          </h1>
+          <div class="mt-6 min-h-9">
+            <span class="font-display text-xl font-bold text-slate-700 sm:text-2xl">I build </span>
+            <span id="typingText" class="typing-caret font-display text-xl font-bold text-violet sm:text-2xl"></span>
+          </div>
+          <p class="mt-5 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+            Results-driven software developer creating responsive web experiences and intelligent full-stack applications with Python, Django, React, REST APIs and modern AI tools.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" class="group inline-flex items-center gap-3 rounded-full bg-violet px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-violet/20 transition hover:-translate-y-1">
+              Explore My Work
+              <i class="fa-solid fa-arrow-right transition group-hover:translate-x-1"></i>
+            </a>
+            <a href="mailto:pratiksham1305@gmail.com" class="inline-flex items-center gap-3 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:-translate-y-1 hover:border-violet hover:text-violet">
+              <i class="fa-regular fa-envelope"></i>
+              Let's Talk
+            </a>
+          </div>
+          <div class="mt-8 flex items-center gap-5 text-slate-500">
+            <span class="text-xs font-bold uppercase tracking-widest">Follow</span>
+            <a class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white hover:border-violet hover:text-violet" href="mailto:pratiksham1305@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+            <a class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white hover:border-violet hover:text-violet" href="tel:+917028232975" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+            <a class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white hover:border-violet hover:text-violet" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md reveal">
+          <div class="absolute inset-8 rounded-[2.5rem] bg-violet/20 blur-2xl"></div>
+          <div class="relative rounded-[2.5rem] border border-white bg-white p-4 shadow-[0_30px_80px_rgba(15,23,42,.14)]">
+            <div class="overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#24264f] via-[#171a3a] to-[#0d1027] p-7 text-white">
+              <div class="mb-8 flex items-center justify-between">
+                <div class="flex gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <span class="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">Portfolio</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="col-span-1 rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <i class="fa-brands fa-python text-3xl text-[#38bdf8]"></i>
+                  <p class="mt-3 text-xs font-bold text-slate-300">Python</p>
+                </div>
+                <div class="col-span-2 rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <i class="fa-brands fa-react text-3xl text-cyan-300"></i>
+                  <p class="mt-3 text-xs font-bold text-slate-300">React.js</p>
+                </div>
+                <div class="col-span-2 rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <i class="fa-solid fa-database text-3xl text-violet-300"></i>
+                  <p class="mt-3 text-xs font-bold text-slate-300">SQL & APIs</p>
+                </div>
+                <div class="col-span-1 rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <i class="fa-solid fa-brain text-3xl text-pink-300"></i>
+                  <p class="mt-3 text-xs font-bold text-slate-300">AI/ML</p>
+                </div>
+              </div>
+              <div class="mt-5 rounded-2xl border border-violet-300/20 bg-violet/20 p-5">
+                <p class="text-xs uppercase tracking-[.18em] text-violet-200">Core focus</p>
+                <p class="mt-2 font-display text-xl font-bold">Build. Integrate. Optimize.</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -right-3 -top-4 rounded-2xl bg-white px-4 py-3 shadow-xl sm:-right-8">
+            <p class="text-2xl font-extrabold text-violet">88%</p>
+            <p class="text-[10px] font-bold uppercase text-slate-400">Model Accuracy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="border-y border-slate-200 bg-white py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+          <div class="reveal">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet">About Me</p>
+            <h2 class="font-display text-4xl font-extrabold tracking-tight">Turning ideas into useful digital products.</h2>
+          </div>
+          <div class="reveal">
+            <p class="text-lg leading-8 text-slate-600">
+              I combine strong programming fundamentals with a practical approach to full-stack development. From designing intuitive interfaces to building REST APIs and integrating AI features, I focus on solutions that are fast, accessible and measurable.
+            </p>
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-slate-200 p-5">
+                <p class="font-display text-3xl font-extrabold text-violet">5+</p>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Responsive web pages</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 p-5">
+                <p class="font-display text-3xl font-extrabold text-violet">10+</p>
+                <p class="mt-1 text-sm font-semibold text-slate-500">Git repositories managed</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 p-5">
+                <p class="font-display text-3xl font-extrabold text-violet">3</p>
+                <p class="mt-1 text-sm font-semibold text-slate-500">AI-powered projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end reveal">
+          <div>
+            <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet">Expertise</p>
+            <h2 class="font-display text-4xl font-extrabold tracking-tight">Technical toolkit</h2>
+          </div>
+          <p class="max-w-md text-sm leading-7 text-slate-500">Languages, frameworks and tools I use to move projects from concept to deployment.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="skill-card reveal rounded-3xl border border-slate-200 bg-white p-6">
+            <i class="fa-solid fa-code mb-5 text-3xl text-violet"></i>
+            <h3 class="font-display text-xl font-bold">Programming</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Python</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Java</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">C</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">C++</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">SQL</span>
+            </div>
+          </article>
+          <article class="skill-card reveal rounded-3xl border border-slate-200 bg-white p-6">
+            <i class="fa-solid fa-window-maximize mb-5 text-3xl text-violet"></i>
+            <h3 class="font-display text-xl font-bold">Frontend</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">HTML</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">CSS</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">JavaScript</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">React.js</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Tailwind</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Bootstrap</span>
+            </div>
+          </article>
+          <article class="skill-card reveal rounded-3xl border border-slate-200 bg-white p-6">
+            <i class="fa-solid fa-server mb-5 text-3xl text-violet"></i>
+            <h3 class="font-display text-xl font-bold">Backend & APIs</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Django</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Flask</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">REST APIs</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">CRUD</span>
+            </div>
+          </article>
+          <article class="skill-card reveal rounded-3xl border border-slate-200 bg-white p-6">
+            <i class="fa-solid fa-cloud mb-5 text-3xl text-violet"></i>
+            <h3 class="font-display text-xl font-bold">Cloud & DevOps</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">AWS</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Google Cloud</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Docker</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Vercel</span>
+            </div>
+          </article>
+          <article class="skill-card reveal rounded-3xl border border-slate-200 bg-white p-6">
+            <i class="fa-solid fa-wand-magic-sparkles mb-5 text-3xl text-violet"></i>
+            <h3 class="font-display text-xl font-bold">AI & Productivity</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">ChatGPT</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Gemini</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Copilot</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Cursor AI</span>
+            </div>
+          </article>
+          <article class="skill-card reveal rounded-3xl border border-slate-200 bg-white p-6">
+            <i class="fa-solid fa-toolbox mb-5 text-3xl text-violet"></i>
+            <h3 class="font-display text-xl font-bold">Tools & Skills</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Git & GitHub</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Postman</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">VS Code</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">Leadership</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="bg-ink py-20 text-white">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-10 reveal">
+          <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet-300">Career Journey</p>
+          <h2 class="font-display text-4xl font-extrabold tracking-tight">Experience</h2>
+        </div>
+        <article class="reveal grid gap-8 rounded-3xl border border-white/10 bg-white/[.04] p-6 md:grid-cols-[220px_1fr] md:p-8">
+          <div>
+            <span class="inline-flex rounded-full bg-violet px-3 py-1.5 text-xs font-bold">March 2026 – Aug 2026</span>
+            <p class="mt-5 text-sm font-semibold text-slate-400">Pune, Maharashtra</p>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl font-bold">Website Developer</h3>
+            <p class="mt-1 font-semibold text-violet-300">Matoshree Technology</p>
+            <ul class="mt-6 space-y-4 text-sm leading-7 text-slate-300">
+              <li class="flex gap-3"><i class="fa-solid fa-check mt-2 text-violet-300"></i><span>Developed 5+ responsive and user-friendly pages with HTML, CSS, JavaScript, Bootstrap and React.js, improving mobile load efficiency by 30%.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check mt-2 text-violet-300"></i><span>Implemented interactive UI components and ensured 100% cross-browser compatibility across Chrome, Firefox and Edge.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check mt-2 text-violet-300"></i><span>Built RESTful CRUD operations in Python and SQL, reducing manual data-entry time by 40%.</span></li>
+              <li class="flex gap-3"><i class="fa-solid fa-check mt-2 text-violet-300"></i><span>Managed 10+ repositories using Git and GitHub for version control and team collaboration.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-10 reveal">
+          <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet">Selected Work</p>
+          <h2 class="font-display text-4xl font-extrabold tracking-tight">Featured projects</h2>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-3">
+          <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white">
+            <div class="relative h-52 overflow-hidden bg-gradient-to-br from-violet to-indigo-950 p-6">
+              <div class="absolute -bottom-16 -right-10 h-44 w-44 rounded-full border-[30px] border-white/10"></div>
+              <i class="fa-solid fa-file-lines absolute right-8 top-8 text-7xl text-white/20"></i>
+              <span class="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">AI + Full Stack</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold">AI Resume Screening System</h3>
+              <p class="mt-3 min-h-[96px] text-sm leading-7 text-slate-600">Automates resume analysis, extracts candidate skills with 85%+ matching accuracy and reduces manual shortlisting time by 60%.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="text-xs font-bold text-violet">Python</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">Django</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">React</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">NLP</span>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white">
+            <div class="relative h-52 overflow-hidden bg-gradient-to-br from-cyan-400 to-blue-800 p-6">
+              <div class="absolute bottom-5 right-5 grid grid-cols-4 gap-2">
+                <span class="h-10 w-4 rounded-t bg-white/30"></span><span class="h-16 w-4 rounded-t bg-white/50"></span><span class="h-24 w-4 rounded-t bg-white/70"></span><span class="h-20 w-4 rounded-t bg-white/40"></span>
+              </div>
+              <span class="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">Machine Learning</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold">Student Performance Prediction</h3>
+              <p class="mt-3 min-h-[96px] text-sm leading-7 text-slate-600">Analyzes 500+ academic records to predict student performance with 88% model accuracy and identify at-risk students.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="text-xs font-bold text-violet">Python</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">Django</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">Scikit-learn</span>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal overflow-hidden rounded-3xl border border-slate-200 bg-white">
+            <div class="relative h-52 overflow-hidden bg-gradient-to-br from-emerald-400 to-teal-800 p-6">
+              <i class="fa-solid fa-comments absolute bottom-8 right-8 text-7xl text-white/25"></i>
+              <div class="absolute left-7 top-14 w-36 rounded-2xl rounded-tl-none bg-white/20 p-3 text-xs font-bold text-white backdrop-blur">How can I help?</div>
+              <span class="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">AI Chatbot</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold">AI Customer Support Chatbot</h3>
+              <p class="mt-3 min-h-[96px] text-sm leading-7 text-slate-600">Resolves 70%+ of routine customer queries through NLP and stores persistent chat history using SQL and REST APIs.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="text-xs font-bold text-violet">Python</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">Django</span><span class="text-slate-300">•</span>
+                <span class="text-xs font-bold text-violet">REST API</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="border-y border-slate-200 bg-white py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2">
+          <div class="reveal">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet">Education</p>
+            <h2 class="mb-7 font-display text-4xl font-extrabold tracking-tight">Academic background</h2>
+            <div class="space-y-4">
+              <article class="rounded-2xl border border-slate-200 p-5">
+                <div class="flex items-start justify-between gap-4"><div><h3 class="font-bold">Master of Computer Application (MCA)</h3><p class="mt-1 text-sm text-slate-500">Jaihind College of Engineering, Pune</p></div><span class="shrink-0 rounded-full bg-violet/10 px-3 py-1 text-xs font-bold text-violet">Pursuing</span></div>
+              </article>
+              <article class="rounded-2xl border border-slate-200 p-5">
+                <div class="flex items-start justify-between gap-4"><div><h3 class="font-bold">Bachelor of Computer Application (BCA)</h3><p class="mt-1 text-sm text-slate-500">Shree Shiv Chhatrapati College, Pune</p></div><span class="shrink-0 text-sm font-extrabold text-violet">84%</span></div>
+              </article>
+              <article class="rounded-2xl border border-slate-200 p-5">
+                <div class="flex items-start justify-between gap-4"><div><h3 class="font-bold">HSC (12th)</h3><p class="mt-1 text-sm text-slate-500">Annasaheb Waghire College, Pune</p></div><span class="shrink-0 text-sm font-extrabold text-violet">77%</span></div>
+              </article>
+              <article class="rounded-2xl border border-slate-200 p-5">
+                <div class="flex items-start justify-between gap-4"><div><h3 class="font-bold">SSC (10th)</h3><p class="mt-1 text-sm text-slate-500">Chaitanya Vidhyalaya, Pune</p></div><span class="shrink-0 text-sm font-extrabold text-violet">80%</span></div>
+              </article>
+            </div>
+          </div>
+          <div class="reveal">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet">Credentials</p>
+            <h2 class="mb-7 font-display text-4xl font-extrabold tracking-tight">Certifications</h2>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <article class="rounded-2xl border border-slate-200 p-5"><i class="fa-brands fa-python mb-4 text-3xl text-violet"></i><h3 class="font-bold">Python Full Stack</h3><p class="mt-1 text-sm text-slate-500">Speedup Infotech</p></article>
+              <article class="rounded-2xl border border-slate-200 p-5"><i class="fa-brands fa-java mb-4 text-3xl text-violet"></i><h3 class="font-bold">Java</h3><p class="mt-1 text-sm text-slate-500">Matoshree Technology</p></article>
+              <article class="rounded-2xl border border-slate-200 p-5"><i class="fa-solid fa-code mb-4 text-3xl text-violet"></i><h3 class="font-bold">C++</h3><p class="mt-1 text-sm text-slate-500">Matoshree Technology</p></article>
+              <article class="rounded-2xl border border-slate-200 p-5"><i class="fa-solid fa-laptop-code mb-4 text-3xl text-violet"></i><h3 class="font-bold">MSCIT</h3><p class="mt-1 text-sm text-slate-500">Matoshree Technology</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-violet py-20 text-white">
+      <div class="mx-auto max-w-4xl px-5 text-center reveal">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-violet-200">Start a conversation</p>
+        <h2 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Have a project or opportunity?</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-violet-100">I'm open to software developer and full-stack roles. Let's build something reliable and impactful together.</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="mailto:pratiksham1305@gmail.com" class="inline-flex items-center justify-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-violet shadow-xl"><i class="fa-regular fa-envelope"></i> Send an Email</a>
+          <a href="tel:+917028232975" class="inline-flex items-center justify-center gap-3 rounded-full border border-white/40 px-6 py-3.5 text-sm font-bold text-white"><i class="fa-solid fa-phone"></i> +91 70282 32975</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-ink py-6 text-slate-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 text-xs sm:flex-row lg:px-8">
+      <p>© <span id="year"></span> Pratiksha Madhukar Shirsath</p>
+      <p>Built with HTML, Tailwind CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="fixed bottom-6 right-6 hidden h-12 w-12 place-items-center rounded-full bg-ink text-white shadow-xl transition hover:bg-violet" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navMenu = document.getElementById("navMenu");
+    menuButton.addEventListener("click", () => {
+      const open = navMenu.classList.toggle("hidden") === false;
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.innerHTML = open ? '<i class="fa-solid fa-xmark text-xl"></i>' : '<i class="fa-solid fa-bars text-xl"></i>';
+    });
+    document.querySelectorAll("#navMenu a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth < 768) {
+          navMenu.classList.add("hidden");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+        }
+      });
+    });
+
+    const typingText = document.getElementById("typingText");
+    const phrases = ["web applications.", "AI-powered solutions.", "clean REST APIs.", "responsive experiences."];
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+    function typeEffect() {
+      const phrase = phrases[phraseIndex];
+      typingText.textContent = deleting ? phrase.slice(0, charIndex--) : phrase.slice(0, charIndex++);
+      if (!deleting && charIndex > phrase.length) {
+        deleting = true;
+        setTimeout(typeEffect, 1200);
+      } else if (deleting && charIndex < 0) {
+        deleting = false;
+        charIndex = 0;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(typeEffect, 300);
+      } else {
+        setTimeout(typeEffect, deleting ? 45 : 75);
+      }
+    }
+    typeEffect();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 700) {
+        backToTop.classList.remove("hidden");
+        backToTop.classList.add("grid");
+      } else {
+        backToTop.classList.add("hidden");
+        backToTop.classList.remove("grid");
+      }
+    });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
